@@ -6,7 +6,7 @@
 
 Посетитель знакомится с ретротехникой прямо у экспоната: сканирует QR-код и читает историю устройства на своём телефоне.
 
-[**Открыть сайт музея**](https://chernichka03.github.io/RITM/) · [**Посмотреть Motorola Advisor Linguist**](https://chernichka03.github.io/RITM/exhibit.html?id=motorola-advisor)
+<a href="https://chernichka03.github.io/RITM/"><img alt="Открыть сайт музея" src="https://img.shields.io/badge/%D0%9E%D1%82%D0%BA%D1%80%D1%8B%D1%82%D1%8C%20%D1%81%D0%B0%D0%B9%D1%82%20%D0%BC%D1%83%D0%B7%D0%B5%D1%8F-7042A2?style=for-the-badge"></a> <a href="https://chernichka03.github.io/RITM/exhibit.html?id=motorola-advisor"><img alt="Страница Motorola Advisor Linguist" src="https://img.shields.io/badge/%D0%A1%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0%20Motorola-7042A2?style=for-the-badge"></a>
 
 </div>
 
@@ -103,7 +103,7 @@ https://chernichka03.github.io/RITM/exhibit.html?id=motorola-advisor
 
 В отдельной инструкции подробно описаны подключение оборудования, настройка Wi-Fi, постоянного IP-адреса компьютера, запуск сайта, брандмауэр Windows, проверка на телефоне и создание QR-кодов.
 
-**[Открыть подробную инструкцию по локальному запуску музея на Windows →](LOCAL_SETUP.md)**
+[![Локальная установка Windows](https://img.shields.io/badge/%D0%9B%D0%BE%D0%BA%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D1%83%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0%20Windows-7042A2?style=for-the-badge)](LOCAL_SETUP.md)
 
 ---
 
