@@ -1,0 +1,27 @@
+// Browser-independent regression for file:// path resolution and the new catalog module.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const root = path.join(__dirname, '..');
+const source = fs.readFileSync(path.join(root, 'js', 'app.js'), 'utf8');
+const beginning = source.indexOf('function safeUrl(');
+const ending = source.indexOf('const languages', beginning);
+assert.ok(beginning >= 0 && ending > beginning, 'safeUrl function should exist');
+const fileCtx = vm.createContext({URL, document: {baseURI: 'file:///C:/Users/Kseniya/Desktop/RITM/exhibit.html'}, location: {protocol:'file:', origin:'null'}});
+vm.runInContext(source.slice(beginning, ending), fileCtx);
+assert.equal(vm.runInContext('safeUrl("assets/pager-cutout.webp")', fileCtx), 'file:///C:/Users/Kseniya/Desktop/RITM/assets/pager-cutout.webp');
+assert.equal(vm.runInContext('safeUrl("materials/reset_password.zip")', fileCtx), 'file:///C:/Users/Kseniya/Desktop/RITM/materials/reset_password.zip');
+assert.equal(vm.runInContext('safeUrl("../private.txt")', fileCtx), null);
+assert.equal(vm.runInContext('safeUrl("https://external.example/file.zip")', fileCtx), null);
+const httpCtx = vm.createContext({URL, document: {baseURI: 'https://museum.example/exhibit.html'}, location: {protocol:'https:', origin:'https://museum.example'}});
+vm.runInContext(source.slice(beginning, ending), httpCtx);
+assert.equal(vm.runInContext('safeUrl("assets/pager-cutout.webp")', httpCtx), 'https://museum.example/assets/pager-cutout.webp');
+assert.equal(vm.runInContext('safeUrl("https://external.example/file.zip")', httpCtx), null);
+const catalogCtx = vm.createContext({window: {}});
+vm.runInContext(fs.readFileSync(path.join(root,'data','exhibits.js'),'utf8'), catalogCtx);
+assert.equal(catalogCtx.window.RITM_CATALOG.exhibits[0].id, 'motorola-advisor');
+assert.equal(catalogCtx.window.RITM_CATALOG.exhibits[0].materials.length, 3);
+assert.ok(catalogCtx.window.RITM_CATALOG.exhibits[0].translations.en.summary);
+assert.ok(catalogCtx.window.RITM_CATALOG.exhibits[0].translations.ro.summary);
+console.log('OK: file:// and https:// URL handling, source data, 3 links and RU/EN/RO catalog');

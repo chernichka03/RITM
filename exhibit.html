@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#24342e">
+  <meta name="description" content="Motorola Advisor Linguist: история пейджера и технические характеристики. RITM-Retro IT Museum Moldova.">
+  <title>Motorola Advisor Linguist | RITM-Retro IT Museum Moldova</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="data/exhibits.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" id="skip-link" href="#main-content">Перейти к содержимому</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="exhibit.html?id=motorola-advisor" aria-label="RITM-Retro IT Museum Moldova, страница экспоната">
+        <span class="brand-wordmark" aria-hidden="true">RITM</span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-subtitle" id="museum-name">Retro IT Museum Moldova</span>
+      </a>
+      <nav class="language-switcher" id="language-switcher" aria-label="Язык сайта">
+        <button type="button" class="language-button is-active" data-lang="ru" lang="ru" aria-pressed="true" aria-label="Русский">RU</button>
+        <button type="button" class="language-button" data-lang="en" lang="en" aria-pressed="false" aria-label="English">EN</button>
+        <button type="button" class="language-button" data-lang="ro" lang="ro" aria-pressed="false" aria-label="Română">RO</button>
+      </nav>
+      <div class="mobile-language-switcher" id="mobile-language-switcher">
+        <select id="mobile-language-select" aria-label="Язык сайта">
+          <option value="ru" lang="ru">RU</option>
+          <option value="en" lang="en">EN</option>
+          <option value="ro" lang="ro">RO</option>
+        </select>
+      </div>
+    </div>
+  </header>
+  <main id="main-content">
+    <div class="container loading" id="loading-state" role="status">Загрузка экспоната…</div>
+    <div class="container error" id="error-state" role="alert" hidden>
+      <h1 id="error-title">Экспонат не найден</h1>
+      <p id="error-description">Проверьте ссылку или QR-код.</p>
+    </div>
+    <div id="exhibit-page" hidden>
+      <section class="hero" aria-labelledby="exhibit-title">
+        <div class="container hero-layout">
+          <div class="hero-copy">
+            <h1 id="exhibit-title">Motorola <span>Advisor Linguist</span></h1>
+            <p class="hero-description" id="exhibit-summary"></p>
+          </div>
+          <div class="hero-media">
+            <img id="hero-image" src="assets/pager-cutout.webp" alt="Motorola Advisor Linguist, вид спереди" fetchpriority="high">
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section story-section" id="about" aria-labelledby="about-title">
+        <div class="container story-layout">
+          <div class="section-heading">
+            <h2 id="about-title">История устройства</h2>
+            <span class="heading-rule" aria-hidden="true"></span>
+          </div>
+          <div class="body-copy" id="exhibit-story"></div>
+        </div>
+      </section>
+
+      <section class="features-section" aria-labelledby="features-title">
+        <div class="container">
+          <div class="section-heading">
+            <h2 id="features-title">Чем интересен этот пейджер</h2>
+          </div>
+          <div class="features-grid" id="exhibit-features"></div>
+        </div>
+      </section>
+
+      <section class="content-section specs-section" id="specifications" aria-labelledby="specs-title">
+        <div class="container">
+          <div class="section-heading">
+            <h2 id="specs-title">Технические характеристики</h2>
+          </div>
+          <dl class="specs-list" id="exhibit-specifications"></dl>
+        </div>
+      </section>
+
+      <section class="materials-section" id="exhibit-materials" aria-labelledby="materials-title">
+        <div class="container materials-inner">
+          <h2 id="materials-title">Документация</h2>
+          <nav class="materials-links" id="materials-links" aria-label="Документация"></nav>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner"><strong id="footer-museum">RITM-Retro IT Museum Moldova</strong></div>
+  </footer>
+</body>
+</html>
