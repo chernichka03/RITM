@@ -26,14 +26,6 @@ const ui = {
   en: { skip: 'Skip to content', aria: 'Website language', about: 'History of the device', features: 'What makes this pager interesting', specs: 'Technical specifications', materials: 'Documentation', loading: 'Loading exhibit…', missing: 'Exhibit not found', missingDescription: 'Check the link or QR code.', noExhibit: (id) => `Exhibit “${id}” was not found. Check the link or QR code.`, catalog: 'Could not load the catalog.', format: 'Invalid catalog format.', fetch: 'Could not load the catalog. Check data/exhibits.js.' },
   ro: { skip: 'Salt la conținut', aria: 'Limba site-ului', about: 'Istoria dispozitivului', features: 'Ce face special acest pager', specs: 'Specificații tehnice', materials: 'Documentație', loading: 'Se încarcă exponatul…', missing: 'Exponatul nu a fost găsit', missingDescription: 'Verificați linkul sau codul QR.', noExhibit: (id) => `Exponatul „${id}” nu a fost găsit. Verificați linkul sau codul QR.`, catalog: 'Catalogul nu a putut fi încărcat.', format: 'Format invalid al catalogului.', fetch: 'Catalogul nu a putut fi încărcat. Verificați data/exhibits.js.' }
 };
-const featureIcons = {
-  // RU inside the speech bubble represents the pager's Cyrillic-language support.
-  'message-ru': '<svg viewBox="0 0 36 36" aria-hidden="true"><path d="M7 6h22a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H16l-8 6v-6H7a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z"/><text x="18" y="20.8" text-anchor="middle" font-size="12.5" font-weight="700" stroke="none" fill="currentColor" font-family="Arial, sans-serif">RU</text></svg>',
-  // Clear diagonal bar over the receiver: no telephone calls.
-  'no-calls': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z" fill="currentColor" stroke="none"/><path d="M3 21L21 3" stroke="#fffefa" stroke-width="3.4"/><path d="M3 21L21 3" stroke="currentColor" stroke-width="1.45"/></svg>',
-  // Small, portable pager: the same object as the exhibit.
-  'pager': '<svg viewBox="0 0 36 36" aria-hidden="true"><rect x="4.5" y="7" width="27" height="22" rx="5"/><rect x="8.8" y="11.5" width="18.4" height="10.5" rx="1.6"/><path d="M20 25.6h2m3 0h2"/></svg>'
-};
 function getPreferredLanguage() {
   const selected = new URLSearchParams(location.search).get('lang');
   if (languages.includes(selected)) return selected;
@@ -65,13 +57,9 @@ function renderStory(paragraphs) {
 function renderFeatures(features) {
   const target = byId('exhibit-features');
   target.replaceChildren();
-  for (const [index, feature] of (features || []).entries()) {
+  for (const feature of features || []) {
     const card = node('article', 'feature-card');
-    const icon = node('span', 'feature-icon');
-    icon.setAttribute('aria-hidden', 'true');
-    const key = exhibit.features?.[index]?.icon || feature.icon || 'pager';
-    icon.innerHTML = featureIcons[key] || featureIcons.pager;
-    card.append(icon, node('h3', '', feature.title), node('p', '', feature.description || ''));
+    card.append(node('h3', '', feature.title), node('p', '', feature.description || ''));
     target.append(card);
   }
 }
